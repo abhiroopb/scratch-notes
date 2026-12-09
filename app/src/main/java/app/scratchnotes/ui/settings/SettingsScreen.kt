@@ -14,6 +14,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -59,6 +61,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import app.scratchnotes.ScratchApp
+import app.scratchnotes.ai.AiProvider
 import app.scratchnotes.ui.theme.ChipBg
 import app.scratchnotes.ui.theme.Faint
 import app.scratchnotes.ui.theme.Paper
@@ -80,6 +83,7 @@ fun SettingsScreen(
     val snackbar = remember { SnackbarHostState() }
     val textModel by vm.textModel.collectAsStateWithLifecycle("")
     val audioModel by vm.audioModel.collectAsStateWithLifecycle("")
+    val compatBaseUrl by vm.compatBaseUrl.collectAsStateWithLifecycle("")
     val driveFolder by vm.driveFolderName.collectAsStateWithLifecycle("")
     val driveLastSync by vm.driveLastSyncAt.collectAsStateWithLifecycle(null)
     val driveAutoSync by vm.driveAutoSync.collectAsStateWithLifecycle(false)
@@ -179,28 +183,54 @@ fun SettingsScreen(
                 Modifier.padding(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("GEMINI", style = MaterialTheme.typography.labelMedium, color = Faint)
+                Text("AI", style = MaterialTheme.typography.labelMedium, color = Faint)
                 Text(
-                    if (vm.hasKey) "API key is set." else
-                        "Add a Gemini API key to enable titles, tags, and voice transcription.",
+                    "Titles, tags and voice transcription use your own API key from the provider you pick. " +
+                        "The key is encrypted and stays on this device.",
                     style = MaterialTheme.typography.bodySmall,
                     color = Faint,
                 )
+                ChoiceRow(
+                    label = "Provider",
+                    value = vm.provider.name,
+                    options = AiProvider.entries.map { it.name to it.label },
+                    onSelect = { name -> AiProvider.parse(name)?.let(vm::selectProvider) },
+                )
+                val provider = vm.provider
+                if (provider == AiProvider.OPENAI_COMPATIBLE) {
+                    OutlinedTextField(
+                        value = compatBaseUrl,
+                        onValueChange = { vm.setCompatBaseUrl(it) },
+                        label = { Text("Base URL, for example https://openrouter.ai/api/v1") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 Text(
-                    "Get a free API key at aistudio.google.com \u2197",
-                    Modifier.clickable {
-                        context.startActivity(
-                            Intent(Intent.ACTION_VIEW, Uri.parse("https://aistudio.google.com/apikey"))
-                        )
+                    when {
+                        vm.hasKey -> "${provider.label} key is set."
+                        provider == AiProvider.OPENAI_COMPATIBLE ->
+                            "Add the server's API key, or leave it empty for a local server that needs none."
+                        else -> "Add a ${provider.label} API key to turn on titles and tags."
                     },
                     style = MaterialTheme.typography.bodySmall,
-                    color = Paper,
-                    textDecoration = TextDecoration.Underline,
+                    color = Faint,
                 )
+                provider.keyUrl?.let { url ->
+                    Text(
+                        "Get a ${provider.label} API key \u2197",
+                        Modifier.clickable {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Paper,
+                        textDecoration = TextDecoration.Underline,
+                    )
+                }
                 OutlinedTextField(
                     value = vm.keyInput,
                     onValueChange = vm::onKeyInput,
-                    label = { Text(if (vm.hasKey) "Replace API key" else "API key") },
+                    label = { Text(if (vm.hasKey) "Replace ${provider.label} key" else "${provider.label} API key") },
                     singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
                     modifier = Modifier.fillMaxWidth(),
@@ -212,7 +242,7 @@ fun SettingsScreen(
                     ) { Text("Save key") }
                     OutlinedButton(
                         onClick = { vm.testKey() },
-                        enabled = vm.hasKey && !vm.testing,
+                        enabled = (vm.hasKey || provider == AiProvider.OPENAI_COMPATIBLE) && !vm.testing,
                     ) { Text(if (vm.testing) "Testing…" else "Test") }
                     if (vm.hasKey) {
                         TextButton(onClick = { vm.clearKey() }) {
@@ -228,12 +258,33 @@ fun SettingsScreen(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(
-                    value = audioModel,
-                    onValueChange = { vm.setAudioModel(it) },
-                    label = { Text("Audio model (transcription)") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                if (provider.supportsAudio) {
+                    OutlinedTextField(
+                        value = audioModel,
+                        onValueChange = { vm.setAudioModel(it) },
+                        label = { Text("Audio model (transcription)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                ChoiceRow(
+                    label = "Voice notes",
+                    value = vm.voiceChoice,
+                    options = listOf(SettingsViewModel.VOICE_AUTO to "Automatic") +
+                        AiProvider.entries.filter { it.supportsAudio }.map { it.name to it.label } +
+                        (SettingsViewModel.VOICE_OFF to "Off"),
+                    onSelect = vm::selectVoice,
+                )
+                Text(
+                    when (val v = vm.voiceResolved) {
+                        null -> if (vm.voiceChoice == SettingsViewModel.VOICE_OFF) "Voice notes are saved without transcription." else
+                            "Claude can't transcribe audio. Add an OpenAI or Gemini key (pick it above, save the key, " +
+                                "then switch back) to transcribe voice notes."
+                        else -> "Voice notes are transcribed by ${v.label}, with that provider's key and audio model."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Faint,
                 )
 
                 Spacer(Modifier.padding(4.dp))
@@ -410,6 +461,39 @@ private fun RetentionRow(
                             RoundedCornerShape(50),
                         )
                         .clickable { onSelect(days) }
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (selected) Paper else Faint,
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ChoiceRow(
+    label: String,
+    value: String,
+    options: List<Pair<String, String>>,
+    onSelect: (String) -> Unit,
+) {
+    Column {
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = Paper)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            options.forEach { (key, text) ->
+                val selected = key == value
+                Text(
+                    text,
+                    Modifier
+                        .background(
+                            if (selected) ChipBg else Color.Transparent,
+                            RoundedCornerShape(50),
+                        )
+                        .clickable { onSelect(key) }
                         .padding(horizontal = 12.dp, vertical = 6.dp),
                     style = MaterialTheme.typography.labelMedium,
                     color = if (selected) Paper else Faint,

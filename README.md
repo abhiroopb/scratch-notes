@@ -16,7 +16,7 @@ A small, fast notes app for Android, built with Kotlin and Jetpack Compose. Open
 - **Upcoming view.** See notes with dates in one list, including all-day items.
 - **Archive and trash.** Swipe to archive, select several notes at once, and set how long archived and trashed notes are kept.
 - **Share to Scratch.** Share text from any app to save it as a note.
-- **Optional AI tidy-up.** Add your own Gemini API key in Settings to get titles, tags and voice transcription. The key is stored encrypted on the device with the Android Keystore. See [Privacy](#privacy) for what this sends to Google.
+- **Optional AI tidy-up.** Bring your own API key from Anthropic (the default, Claude Haiku 5.5), OpenAI, Gemini, or any OpenAI-compatible server to get titles, tags and voice transcription. See [AI providers](#ai-providers).
 - **Optional Google Drive sync.** Back up to a Drive folder you choose, as a JSON backup plus Markdown and Google Docs copies.
 - **Export and import.** Save every note to a JSON file and import it on another device.
 
@@ -61,6 +61,22 @@ Release builds you make are signed with your local debug keystore for convenienc
 
 To sign with your own release key, set `SCRATCH_KEYSTORE` (path to a PKCS12 keystore), `SCRATCH_KEYSTORE_PASSWORD`, and optionally `SCRATCH_KEY_ALIAS` (default `scratchnotes`) before building.
 
+## AI providers
+
+AI is off until you add a key. In **Settings > AI**, pick a provider, paste your API key, and tap **Test**.
+
+| Provider | Default text model | Voice transcription | Get a key |
+|---|---|---|---|
+| Anthropic (default) | `claude-haiku-5-5` | Not available: Claude takes no audio | [console.anthropic.com](https://console.anthropic.com/settings/keys) |
+| OpenAI | `gpt-5-mini` | `gpt-4o-mini-transcribe` | [platform.openai.com](https://platform.openai.com/api-keys) |
+| Gemini | `gemini-flash-lite-latest` | `gemini-flash-latest` | [aistudio.google.com](https://aistudio.google.com/apikey) |
+| OpenAI-compatible | You set it | If the server has `/audio/transcriptions` | Your server (OpenRouter, Groq, a self-hosted server, ...) |
+
+- **Your key, your device.** Each provider's key is encrypted with the Android Keystore and kept in the app's no-backup storage. It is never exported, synced to Drive, included in Android backup, or built into the APK. Switching providers keeps each key.
+- **Models are editable.** Change the text or audio model per provider in Settings.
+- **OpenAI-compatible servers.** Enter the base URL including the version path, for example `https://openrouter.ai/api/v1`. Android blocks plain `http://`, so a server on your own network needs an `https://` address. The key can stay empty for a server that needs none.
+- **Voice notes.** Under **Voice notes**, *Automatic* uses your text provider when it can transcribe, and otherwise the first of OpenAI or Gemini that has a key. Pick a provider to pin it, or *Off* to save recordings without transcription.
+
 ## Google Drive sync setup
 
 Drive sync uses Google Identity Services with the `drive.file` scope, so the app only sees files it created. Google ties the sign-in to an OAuth client registered for the app's package and signing key, so Drive sync in your own build needs your own client: create an OAuth client of type Android in a Google Cloud project, with the application ID `app.scratchnotes` (or your own) and the SHA-1 of your signing key. No client file is needed in the repo. If Drive sign-in is not available to you, Export and Import move notes between devices without it.
@@ -68,9 +84,9 @@ Drive sync uses Google Identity Services with the `drive.file` scope, so the app
 ## Privacy
 
 - **No account, no analytics.** Notes stay on the device unless you turn on one of the features below.
-- **Gemini.** With a Gemini API key set, every note you save is sent to Google's Gemini API to suggest a title and tags, and voice recordings are uploaded for transcription. On a free AI Studio key, Google's terms allow it to use that content to improve its products. Leave the key empty to keep notes off Gemini.
+- **AI providers.** With a key set, every note you save is sent to the provider you picked (Anthropic, OpenAI, Google Gemini, or your OpenAI-compatible server) to suggest a title and tags, and voice recordings go to the voice provider for transcription. Each provider's own terms cover that data. For example, on a free AI Studio key Google may use content to improve its products. With no key, nothing leaves the device for AI.
 - **Google Drive.** Sync uploads your notes to the Drive folder you choose. Nothing is uploaded until you tap Sync now or turn on daily sync.
-- **Android backup.** The notes database is included in Android's own device backup and device-to-device transfer, which Android encrypts with your screen lock. Recordings and the Gemini key are excluded.
+- **Android backup.** The notes database is included in Android's own device backup and device-to-device transfer, which Android encrypts with your screen lock. Recordings and AI keys are excluded.
 
 ## Tests
 

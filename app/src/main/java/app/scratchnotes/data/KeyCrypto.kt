@@ -11,13 +11,17 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * Stores the Gemini API key encrypted with a non-exportable AndroidKeyStore AES key.
+ * Stores one AI provider's API key encrypted with a non-exportable AndroidKeyStore AES key.
+ * The default file is the original Gemini key, so existing installs keep their key.
  * Ciphertext lives in noBackupFilesDir so it is never included in backups.
  * If decryption fails (e.g. restored to a new device), the stored value is cleared.
  */
-open class KeyCrypto(private val context: Context) {
+open class KeyCrypto(
+    private val context: Context,
+    private val fileName: String = "gemini_key.bin",
+) {
 
-    private val file: File get() = File(context.noBackupFilesDir, "gemini_key.bin")
+    private val file: File get() = File(context.noBackupFilesDir, fileName)
 
     open fun store(apiKey: String) {
         if (apiKey.isBlank()) {

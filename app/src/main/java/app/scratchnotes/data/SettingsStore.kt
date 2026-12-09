@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import app.scratchnotes.ai.AiProvider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -19,6 +20,56 @@ class SettingsStore(private val context: Context) {
     private val trashRetentionKey = intPreferencesKey("trash_retention_days")
     private val archiveRetentionKey = intPreferencesKey("archive_retention_days")
     private val driveAutoSyncKey = intPreferencesKey("drive_auto_sync")
+    private val aiProviderKey = stringPreferencesKey("ai_provider")
+    private val voiceProviderKey = stringPreferencesKey("voice_provider")
+    private val compatBaseUrlKey = stringPreferencesKey("openai_compatible_base_url")
+
+    // Gemini keeps the original model keys so existing installs keep their choices.
+    private fun textKey(p: AiProvider) =
+        if (p == AiProvider.GEMINI) textModelKey else stringPreferencesKey("text_model_${p.name.lowercase()}")
+    private fun audioKey(p: AiProvider) =
+        if (p == AiProvider.GEMINI) audioModelKey else stringPreferencesKey("audio_model_${p.name.lowercase()}")
+
+    /** The chosen text provider, or null when the user never picked one (see AiRouter for the fallback). */
+    val aiProvider: Flow<AiProvider?> =
+        context.dataStore.data.map { AiProvider.parse(it[aiProviderKey]) }
+
+    /** The voice provider: an [AiProvider] name, [VOICE_OFF], or null for "same as text when it can". */
+    val voiceProvider: Flow<String?> =
+        context.dataStore.data.map { it[voiceProviderKey] }
+
+    /** Base URL for the OpenAI-compatible provider, including the version path. */
+    val compatBaseUrl: Flow<String> =
+        context.dataStore.data.map { it[compatBaseUrlKey] ?: "" }
+
+    fun textModelFor(p: AiProvider): Flow<String> =
+        context.dataStore.data.map { it[textKey(p)] ?: p.defaultTextModel }
+
+    fun audioModelFor(p: AiProvider): Flow<String> =
+        context.dataStore.data.map { it[audioKey(p)] ?: p.defaultAudioModel }
+
+    /** Forgets the provider choices (keys are separate and untouched). */
+    suspend fun resetAiChoices() = context.dataStore.edit {
+        it.remove(aiProviderKey)
+        it.remove(voiceProviderKey)
+        it.remove(compatBaseUrlKey)
+        AiProvider.entries.forEach { p -> it.remove(textKey(p)); it.remove(audioKey(p)) }
+    }
+
+    suspend fun setAiProvider(p: AiProvider) =
+        context.dataStore.edit { it[aiProviderKey] = p.name }
+
+    suspend fun setVoiceProvider(v: String) =
+        context.dataStore.edit { it[voiceProviderKey] = v }
+
+    suspend fun setCompatBaseUrl(v: String) =
+        context.dataStore.edit { it[compatBaseUrlKey] = v.trim() }
+
+    suspend fun setTextModelFor(p: AiProvider, v: String) =
+        context.dataStore.edit { it[textKey(p)] = v.trim().ifBlank { p.defaultTextModel } }
+
+    suspend fun setAudioModelFor(p: AiProvider, v: String) =
+        context.dataStore.edit { it[audioKey(p)] = v.trim().ifBlank { p.defaultAudioModel } }
 
     val textModel: Flow<String> =
         context.dataStore.data.map { it[textModelKey] ?: DEFAULT_TEXT_MODEL }
@@ -71,5 +122,6 @@ class SettingsStore(private val context: Context) {
         const val DEFAULT_TEXT_MODEL = "gemini-flash-lite-latest"
         const val DEFAULT_AUDIO_MODEL = "gemini-flash-latest"
         const val DEFAULT_DRIVE_FOLDER = "Scratch Notes"
+        const val VOICE_OFF = "OFF"
     }
 }

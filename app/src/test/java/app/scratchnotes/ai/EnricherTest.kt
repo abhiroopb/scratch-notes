@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import app.scratchnotes.data.AppDb
-import app.scratchnotes.data.KeyCrypto
+import app.scratchnotes.data.AiKeys
 import app.scratchnotes.data.NotesRepository
 import app.scratchnotes.data.SettingsStore
 import kotlinx.coroutines.CompletableDeferred
@@ -150,11 +150,12 @@ class EnricherTest {
     }
 
     private fun enricher(apiKey: String? = "test-key"): Enricher {
-        val crypto = object : KeyCrypto(context) {
-            override fun load(): String? = apiKey
+        val keys = object : AiKeys(context) {
+            override fun load(p: AiProvider): String? = apiKey
         }
         val client = GeminiClient(server.url("").toString().removeSuffix("/"), longArrayOf(1, 1))
-        return Enricher(scope, repo, crypto, settings, client)
+        runBlocking { settings.setAiProvider(AiProvider.GEMINI) }
+        return Enricher(scope, repo, AiRouter(settings, keys) { _, _ -> client })
     }
 
     private suspend fun createNote(body: String): Long =

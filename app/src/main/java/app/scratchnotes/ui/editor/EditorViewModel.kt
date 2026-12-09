@@ -223,10 +223,8 @@ class EditorViewModel(private val app: ScratchApp) : ViewModel() {
         viewModelScope.launch {
             transcribing = true
             try {
-                val key = app.keyCrypto.load()
-                    ?: throw GeminiException("No API key — add one in Settings")
-                val model = app.settings.audioModel.first()
-                val transcript = app.gemini.transcribe(key, model, file)
+                val call = app.ai.voiceCall()
+                val transcript = call.client.transcribe(call.apiKey, call.model, file)
                 if (transcript.isBlank()) throw GeminiException("Transcription came back empty")
                 val body = if (text.text.isBlank()) transcript
                 else text.text.trimEnd() + "\n\n" + transcript

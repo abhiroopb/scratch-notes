@@ -8,16 +8,24 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.scratchnotes.ScratchApp
+import app.scratchnotes.ai.AiProvider
+import app.scratchnotes.data.SettingsStore
 import app.scratchnotes.data.drive.DriveSyncWorker
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class SettingsViewModel(private val app: ScratchApp) : ViewModel() {
-    val textModel: Flow<String> = app.settings.textModel
-    val audioModel: Flow<String> = app.settings.audioModel
+    private val providerFlow = MutableStateFlow(AiProvider.DEFAULT)
+    val textModel: Flow<String> = providerFlow.flatMapLatest { app.settings.textModelFor(it) }
+    val audioModel: Flow<String> = providerFlow.flatMapLatest { app.settings.audioModelFor(it) }
+    val compatBaseUrl: Flow<String> = app.settings.compatBaseUrl
     val driveFolderName: Flow<String> = app.settings.driveFolderName
     val driveLastSyncAt: Flow<Long?> = app.settings.driveLastSyncAt
     val driveAutoSync: Flow<Boolean> = app.settings.driveAutoSync
@@ -25,6 +33,18 @@ class SettingsViewModel(private val app: ScratchApp) : ViewModel() {
     val archiveRetentionDays: Flow<Int> = app.settings.archiveRetentionDays
 
     var driveBusy by mutableStateOf(false)
+        private set
+
+    /** The provider for titles and tags, and the one whose key the key field edits. */
+    var provider by mutableStateOf(AiProvider.DEFAULT)
+        private set
+
+    /** "AUTO", "OFF", or an audio-capable [AiProvider] name. */
+    var voiceChoice by mutableStateOf(VOICE_AUTO)
+        private set
+
+    /** What voice notes will actually use right now, for the hint under the picker. */
+    var voiceResolved by mutableStateOf<AiProvider?>(null)
         private set
 
     var hasKey by mutableStateOf(false)
@@ -37,10 +57,44 @@ class SettingsViewModel(private val app: ScratchApp) : ViewModel() {
         private set
 
     init {
-        viewModelScope.launch(Dispatchers.IO) {
-            val k = app.keyCrypto.load()
-            withContext(Dispatchers.Main) { hasKey = k != null }
+        viewModelScope.launch {
+            val p = app.ai.textProvider()
+            val v = app.settings.voiceProvider.first() ?: VOICE_AUTO
+            provider = p
+            providerFlow.value = p
+            voiceChoice = v
+            refreshKeyState()
         }
+    }
+
+    private suspend fun refreshKeyState() {
+        val p = provider
+        val k = withContext(Dispatchers.IO) { app.aiKeys.load(p) }
+        hasKey = k != null
+        voiceResolved = app.ai.voiceProvider()
+    }
+
+    fun selectProvider(p: AiProvider) {
+        if (p == provider) return
+        provider = p
+        providerFlow.value = p
+        keyInput = ""
+        viewModelScope.launch {
+            app.settings.setAiProvider(p)
+            refreshKeyState()
+        }
+    }
+
+    fun selectVoice(choice: String) {
+        voiceChoice = choice
+        viewModelScope.launch {
+            app.settings.setVoiceProvider(choice)
+            refreshKeyState()
+        }
+    }
+
+    fun setCompatBaseUrl(v: String) {
+        viewModelScope.launch { app.settings.setCompatBaseUrl(v) }
     }
 
     fun onKeyInput(v: String) {
@@ -50,51 +104,49 @@ class SettingsViewModel(private val app: ScratchApp) : ViewModel() {
     fun saveKey() {
         val key = keyInput.trim()
         if (key.isBlank()) return
-        viewModelScope.launch(Dispatchers.IO) {
-            app.keyCrypto.store(key)
-            withContext(Dispatchers.Main) {
-                hasKey = true
-                keyInput = ""
-                message = "API key saved"
-            }
+        val p = provider
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { app.aiKeys.store(p, key) }
+            keyInput = ""
+            message = "${p.label} key saved on this device"
+            refreshKeyState()
         }
     }
 
     fun clearKey() {
-        viewModelScope.launch(Dispatchers.IO) {
-            app.keyCrypto.clear()
-            withContext(Dispatchers.Main) {
-                hasKey = false
-                message = "API key removed"
-            }
+        val p = provider
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { app.aiKeys.clear(p) }
+            message = "${p.label} key removed"
+            refreshKeyState()
         }
     }
 
     fun testKey() {
         viewModelScope.launch {
             testing = true
-            val key = withContext(Dispatchers.IO) { app.keyCrypto.load() }
-            if (key == null) {
-                message = "No key stored"
-                testing = false
-                return@launch
+            message = try {
+                app.settings.setAiProvider(provider)
+                val call = app.ai.textCall()
+                call.client.testKey(call.apiKey, call.model).fold(
+                    onSuccess = { "${call.provider.label} works ✓" },
+                    onFailure = { it.message ?: "Key test failed" },
+                )
+            } catch (e: Exception) {
+                e.message ?: "Key test failed"
             }
-            val model = app.settings.textModel.first()
-            val result = app.gemini.testKey(key, model)
-            message = result.fold(
-                onSuccess = { "Key works ✓" },
-                onFailure = { it.message ?: "Key test failed" },
-            )
             testing = false
         }
     }
 
     fun setTextModel(v: String) {
-        viewModelScope.launch { app.settings.setTextModel(v) }
+        val p = provider
+        viewModelScope.launch { app.settings.setTextModelFor(p, v) }
     }
 
     fun setAudioModel(v: String) {
-        viewModelScope.launch { app.settings.setAudioModel(v) }
+        val p = provider
+        viewModelScope.launch { app.settings.setAudioModelFor(p, v) }
     }
 
     fun exportTo(context: Context, uri: Uri) {
@@ -195,5 +247,10 @@ class SettingsViewModel(private val app: ScratchApp) : ViewModel() {
                 withContext(Dispatchers.Main) { driveBusy = false }
             }
         }
+    }
+
+    companion object {
+        const val VOICE_AUTO = "AUTO"
+        const val VOICE_OFF = SettingsStore.VOICE_OFF
     }
 }

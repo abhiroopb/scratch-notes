@@ -1,10 +1,7 @@
 package app.scratchnotes.ai
 
-import app.scratchnotes.data.KeyCrypto
 import app.scratchnotes.data.NotesRepository
-import app.scratchnotes.data.SettingsStore
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -14,9 +11,7 @@ import kotlinx.coroutines.launch
 class Enricher(
     private val scope: CoroutineScope,
     private val repo: NotesRepository,
-    private val keyCrypto: KeyCrypto,
-    private val settings: SettingsStore,
-    private val client: GeminiClient = GeminiClient(),
+    private val router: AiRouter,
 ) {
     private val enrichmentLock = Any()
     private val inFlightRevisions = mutableMapOf<Long, Long>()
@@ -48,17 +43,19 @@ class Enricher(
             while (true) {
                 val note = repo.getNote(noteId)
                 if (note != null && note.revision == requestRevision && note.body.isNotBlank()) {
-                    val apiKey = keyCrypto.load()
-                    if (apiKey.isNullOrBlank()) {
-                        repo.setEnrichStatus(noteId, "FAILED", "No API key — add one in Settings")
-                    } else {
+                    val call = try {
+                        router.textCall()
+                    } catch (e: AiException) {
+                        repo.setEnrichStatus(noteId, "FAILED", e.message ?: "AI is not set up")
+                        null
+                    }
+                    if (call != null) {
                         repo.setEnrichStatus(noteId, "RUNNING")
                         try {
-                            val model = settings.textModel.first()
-                            // Repository order is preserved; GeminiClient enforces the vocabulary cap.
+                            // Repository order is preserved; the prompt enforces the vocabulary cap.
                             val vocab = repo.tagsWithCounts().map { it.id to it.name }
                             val suppressed = repo.suppressionsFor(noteId).toSet()
-                            val result = client.enrich(apiKey, model, note.body, vocab)
+                            val result = call.client.enrich(call.apiKey, call.model, note.body, vocab)
                             val applied = repo.applyEnrichment(
                                 noteId = noteId,
                                 requestRevision = requestRevision,

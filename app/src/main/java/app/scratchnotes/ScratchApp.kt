@@ -4,10 +4,10 @@ import android.app.Application
 import android.content.Context
 import androidx.work.Configuration
 import app.scratchnotes.ai.Enricher
-import app.scratchnotes.ai.GeminiClient
+import app.scratchnotes.ai.AiRouter
 import app.scratchnotes.data.AppDb
 import app.scratchnotes.data.ExportImport
-import app.scratchnotes.data.KeyCrypto
+import app.scratchnotes.data.AiKeys
 import app.scratchnotes.data.NotesRepository
 import app.scratchnotes.data.SettingsStore
 import app.scratchnotes.data.drive.DriveClient
@@ -33,10 +33,10 @@ class ScratchApp : Application(), Configuration.Provider {
 
     val db: AppDb by lazy { AppDb.build(this) }
     val repo: NotesRepository by lazy { NotesRepository(db) }
-    val keyCrypto: KeyCrypto by lazy { KeyCrypto(this) }
+    val aiKeys: AiKeys by lazy { AiKeys(this) }
     val settings: SettingsStore by lazy { SettingsStore(this) }
-    val gemini: GeminiClient by lazy { GeminiClient() }
-    val enricher: Enricher by lazy { Enricher(appScope, repo, keyCrypto, settings, gemini) }
+    val ai: AiRouter by lazy { AiRouter(settings, aiKeys) }
+    val enricher: Enricher by lazy { Enricher(appScope, repo, ai) }
     val exportImport: ExportImport by lazy { ExportImport(db, repo) }
     val driveSync: DriveSync by lazy { DriveSync(DriveClient(), db, exportImport) }
 
