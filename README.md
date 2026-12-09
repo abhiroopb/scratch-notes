@@ -31,7 +31,7 @@ Download [`scratch-notes.apk`](https://github.com/abhiroopb/scratch-notes/releas
 The release APK's signing certificate has this SHA-256 fingerprint. Obtainium shows it as the certificate hash, and `apksigner verify --print-certs scratch-notes.apk` prints it:
 
 ```
-7A:71:1B:73:88:AA:F3:3C:35:F1:65:3B:9B:14:70:83:37:E4:C4:01:54:8E:2F:32:DE:4A:54:66:6E:59:6E:F5
+9A:3D:B3:78:60:9A:09:61:6B:B4:73:17:4C:CD:C0:27:65:38:66:D6:20:27:B5:C0:56:3B:B5:F9:BC:84:7F:7A
 ```
 
 ### Keep it updated with Obtainium
@@ -57,7 +57,9 @@ If Scratch is already installed from this repo's APK, Obtainium picks it up as i
    The wrapper downloads Gradle 8.14.3. The APK lands in `app/build/outputs/apk/release/`.
 3. Install it on a device with `adb install app/build/outputs/apk/release/app-release.apk`, or run the `app` configuration from Android Studio.
 
-Release builds you make are signed with your local debug keystore for convenience. An APK you build yourself has a different signature from the published release, so Android will not install one over the other. Uninstall first, after exporting your notes.
+Release builds you make are signed with your local debug keystore for convenience, and Gradle prints a warning saying so. The published release is signed with a separate release key that is not in this repo. An APK you build yourself has a different signature from the published release, so Android will not install one over the other. Uninstall first, after exporting your notes.
+
+To sign with your own release key, set `SCRATCH_KEYSTORE` (path to a PKCS12 keystore), `SCRATCH_KEYSTORE_PASSWORD`, and optionally `SCRATCH_KEY_ALIAS` (default `scratchnotes`) before building.
 
 ## Google Drive sync setup
 

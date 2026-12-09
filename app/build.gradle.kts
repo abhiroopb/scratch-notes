@@ -13,19 +13,36 @@ android {
         applicationId = "app.scratchnotes"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.0"
+        versionCode = 4
+        versionName = "1.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // The published release is signed with a key that never enters the repo: its path and
+    // password come from the environment at build time. Without them, release builds fall
+    // back to the local debug key so anyone can build and sideload their own APK.
+    val releaseKeystore = System.getenv("SCRATCH_KEYSTORE")?.takeIf { it.isNotBlank() }
+    if (releaseKeystore == null) {
+        logger.warn("SCRATCH_KEYSTORE is not set: release builds are signed with the local debug key")
+    } else if (System.getenv("SCRATCH_KEYSTORE_PASSWORD").isNullOrBlank()) {
+        throw GradleException("SCRATCH_KEYSTORE is set but SCRATCH_KEYSTORE_PASSWORD is empty")
+    }
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storeType = System.getenv("SCRATCH_KEYSTORE_TYPE") ?: "pkcs12"
+                storePassword = System.getenv("SCRATCH_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("SCRATCH_KEY_ALIAS") ?: "scratchnotes"
+                keyPassword = System.getenv("SCRATCH_KEYSTORE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Sideload build: signed with the local debug keystore
-            // (ANDROID_USER_HOME/debug.keystore, default ~/.android) so the APK
-            // installs directly. Builds from another machine use that machine's
-            // debug key and will not update the published release APK in place.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (releaseKeystore != null) "release" else "debug")
         }
     }
     compileOptions {
