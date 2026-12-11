@@ -93,15 +93,17 @@ struct NoteView: View {
     func content(_ note: Note) -> some View {
         let suggestion: DetectedDate? = note.eventAtUtc == nil ? suggestedDate(note) : nil
         VStack(alignment: .leading, spacing: 0) {
-            Button {
-                newTitle = note.titleSource == .fallback ? "" : note.title
-                renaming = true
-            } label: {
-                Text(note.title).font(.title2.bold()).foregroundStyle(.primary).multilineTextAlignment(.leading)
+            if note.titleSource != .fallback {
+                Button {
+                    newTitle = note.title
+                    renaming = true
+                } label: {
+                    Text(note.title).font(.title2.bold()).foregroundStyle(.primary).multilineTextAlignment(.leading)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Rename")
+                .padding([.horizontal, .top])
             }
-            .buttonStyle(.plain)
-            .accessibilityHint("Rename")
-            .padding([.horizontal, .top])
             if note.enrichStatus == .running {
                 Label("Tidying up…", systemImage: "sparkles").font(.caption).foregroundStyle(.secondary).padding(.horizontal)
             } else if note.enrichStatus == .failed, let error = note.enrichError {
@@ -143,6 +145,12 @@ struct NoteView: View {
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .secondaryAction) {
+                Button("Rename", systemImage: "pencil") {
+                    newTitle = note.titleSource == .fallback ? "" : note.title
+                    renaming = true
+                }
+            }
             ToolbarItem(placement: .secondaryAction) {
                 Button("Archive", systemImage: "archivebox") { model.archive([id]) }
             }

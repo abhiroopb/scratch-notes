@@ -28,7 +28,7 @@ final class ScratchUITests: XCTestCase {
         app.launchArguments = ["-sampleData", "-screen", "notes"]
         app.launch()
         XCTAssertTrue(Self.find(app, "Weekend groceries").waitForExistence(timeout: 20))
-        XCTAssertTrue(Self.find(app, "Pancakes").exists)
+        XCTAssertTrue(Self.find(app, "Book club").exists)
         XCTAssertFalse(Self.find(app, "Old packing list").exists, "archived notes stay out of the list")
     }
 
