@@ -93,7 +93,9 @@ struct NoteView: View {
     func content(_ note: Note) -> some View {
         let suggestion: DetectedDate? = note.eventAtUtc == nil ? suggestedDate(note) : nil
         VStack(alignment: .leading, spacing: 0) {
-            if note.titleSource != .fallback {
+            if note.titleSource != .fallback,
+               note.title.trimmingCharacters(in: .whitespaces)
+                != (note.body.split(separator: "\n", maxSplits: 1).first.map(String.init) ?? "").trimmingCharacters(in: .whitespaces) {
                 Button {
                     newTitle = note.title
                     renaming = true
