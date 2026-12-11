@@ -44,7 +44,7 @@ final class NotesTests: XCTestCase {
         d = Ops.addTag(d, "d", "plumbing")
         d = Ops.updateBody(d, "b", "plumber invoice", now: 99)
         d = Ops.updateBody(d, "c", "plumber in trash")
-        XCTAssertEqual(d.search("PLUMB").map(\.syncId), ["a", "d", "b"])
+        XCTAssertEqual(d.search("PLUMB").map(\.syncId), ["d", "a", "b"], "newest first, archived last, trash never")
     }
 
     func testCommitDraftMakesANoteWithItsSchedule() {
