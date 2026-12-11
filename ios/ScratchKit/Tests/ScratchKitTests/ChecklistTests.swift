@@ -34,7 +34,7 @@ final class ChecklistTests: XCTestCase {
     func testToggle() {
         let t = "list\n☐ milk\n☑ eggs"
         XCTAssertEqual(Checklist.toggle(t, at: 5), "list\n☑ milk\n☑ eggs")
-        XCTAssertEqual(Checklist.toggle(t, at: 11), "list\n☐ milk\n☐ eggs")
+        XCTAssertEqual(Checklist.toggle(t, at: 12), "list\n☐ milk\n☐ eggs")
         XCTAssertNil(Checklist.toggle(t, at: 8), "tapping the words does nothing")
         XCTAssertNil(Checklist.toggle(t, at: 1))
     }
