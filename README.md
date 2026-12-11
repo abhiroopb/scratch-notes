@@ -1,6 +1,6 @@
 # Scratch
 
-A small, fast notes app for Android, built with Kotlin and Jetpack Compose. Open it and start typing: the editor is the home screen, and everything else (tags, reminders, archive, sync) stays out of the way until you need it.
+A small, fast notes app for Android, built with Kotlin and Jetpack Compose. Open it and start typing: the editor is the home screen, and everything else (tags, reminders, archive, sync) stays out of the way until you need it. An iPhone and iPad version is in `ios/` for anyone who wants to build it.
 
 <p>
   <img src="docs/screenshots/notes.png" alt="Notes list" width="30%">
@@ -92,6 +92,34 @@ Drive sync uses Google Identity Services with the `drive.file` scope, so the app
 
 - Unit and Robolectric tests: `./gradlew test`
 - Instrumented UI tests: `./gradlew connectedAndroidTest`
+
+## iPhone and iPad
+
+The `ios/` folder holds a SwiftUI version of Scratch for iPhone and iPad. It is source only: there is no App Store or TestFlight build, so build it yourself with Xcode. It has the scratch editor with checklists, tags, search, pinning, archive and trash, dates found in the text, reminders, AI titles and tags, and voice notes. Two things are left out for now: Google Drive sync, and sharing into Scratch from other apps. Backup and restore use the same file as Android, so notes move between the two.
+
+<p>
+  <img src="docs/screenshots/ios/iphone-scratch.png" width="23%" alt="iPhone: the scratch draft with a date found in the text">
+  <img src="docs/screenshots/ios/iphone-notes.png" width="23%" alt="iPhone: the notes list with tags and reminders">
+  <img src="docs/screenshots/ios/iphone-note.png" width="23%" alt="iPhone: a grocery checklist with finished items struck through">
+  <img src="docs/screenshots/ios/iphone-upcoming.png" width="23%" alt="iPhone: upcoming reminders">
+</p>
+<p>
+  <img src="docs/screenshots/ios/ipad-note.png" width="60%" alt="iPad: the notes on the left and a checklist on the right">
+</p>
+
+The screenshots come from made-up sample notes.
+
+On iOS, reminders are local notifications (iOS keeps up to 64 at a time, so the soonest win), AI keys sit in the Keychain on this device only, and voice notes record with the microphone only after you tap the mic button. The recording is deleted once it has been turned into text. The same privacy notes above apply to AI and voice.
+
+### Build it yourself
+
+1. On a Mac, install Xcode 26 (from the Mac App Store). The app runs on iOS 17 or later.
+2. Open `ios/Scratch.xcodeproj`, pick an iPhone or iPad simulator, and press Run. The simulator needs no Apple account.
+3. To try the screens with sample notes, add `-sampleData` under Product > Scheme > Edit Scheme > Run > Arguments. Sample notes are never saved.
+
+To run it on your own iPhone or iPad, sign in with any Apple ID under Xcode > Settings > Accounts, then pick your team under the Scratch target's Signing & Capabilities and change the bundle identifier to one of your own. With a free Apple ID the app stops opening after 7 days until you build it again.
+
+The project is generated from `ios/project.yml` by [XcodeGen](https://github.com/yonaskolb/XcodeGen). Edit that file and run `xcodegen generate` in `ios/`, rather than changing the project in Xcode. Notes, tags, date detection, the checklist rules, backup and the AI requests live in the `ios/ScratchKit` Swift package, which also builds and tests on Linux (`swift test` in `ios/ScratchKit`). GitHub Actions builds the app and runs its tests on an iPhone and an iPad simulator on every change to `ios/`.
 
 ## License
 

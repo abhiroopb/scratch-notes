@@ -11,3 +11,8 @@ local.properties
 google-services.json
 *.apk
 *.aab
+
+# iOS
+ios/build/
+xcuserdata/
+*.xcuserstate

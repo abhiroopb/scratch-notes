@@ -1,0 +1,486 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		22EC62C4FDE4E672B643EA6D /* ScratchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E71F45CF880D62EE4026935 /* ScratchUITests.swift */; };
+		8769E6195D147DC7E9ABAD7F /* ScratchKit in Frameworks */ = {isa = PBXBuildFile; productRef = DDDA777563ED3BEFC5D44854 /* ScratchKit */; };
+		97973410C3759A799B788F4C /* ScratchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6AB6F5E1F3D2D79B59243C2 /* ScratchApp.swift */; };
+		BAE0F7B0881DC6F07C8E8291 /* EditorViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A9D425E56C957F6593C53C6 /* EditorViews.swift */; };
+		D3573E32402D3E8E4D44CF85 /* NoteTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9726E55968156E3740252002 /* NoteTextView.swift */; };
+		D6A666B0B58BB5DFB0B80C8B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EC7521953A0F55DE80A130D5 /* Assets.xcassets */; };
+		D7ED81366E9F1B1F0C92A7DC /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02C6AAF3AAE880BD3F1B46F /* AppModel.swift */; };
+		E1286C5B8F6C60EDA6C04726 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34BA3C920360ADBD7A099841 /* RootView.swift */; };
+		F73E2C2BE98F1C4DB5D1E501 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CCDD04F7D36EF8E7E679799 /* SettingsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DD15D86B014FCDA8F6885643 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 53CA5C63FF8AD422A313EE8E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1DBACD42D475DA70E060214C;
+			remoteInfo = Scratch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		036A735FB68DBA7CD73FAAFD /* ScratchKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ScratchKit; path = ScratchKit; sourceTree = SOURCE_ROOT; };
+		07BF78F7091A0562B08DBFBA /* Scratch.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Scratch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A9D425E56C957F6593C53C6 /* EditorViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorViews.swift; sourceTree = "<group>"; };
+		34BA3C920360ADBD7A099841 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		5E71F45CF880D62EE4026935 /* ScratchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScratchUITests.swift; sourceTree = "<group>"; };
+		6CCDD04F7D36EF8E7E679799 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		9726E55968156E3740252002 /* NoteTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteTextView.swift; sourceTree = "<group>"; };
+		B6AB6F5E1F3D2D79B59243C2 /* ScratchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScratchApp.swift; sourceTree = "<group>"; };
+		C02C6AAF3AAE880BD3F1B46F /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		EC7521953A0F55DE80A130D5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F15948521D54A141831646AC /* ScratchUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ScratchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		040E49ACA5B6EF2B2ADE3A70 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8769E6195D147DC7E9ABAD7F /* ScratchKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1752863EAAB5FE8E0962AAD9 /* Scratch */ = {
+			isa = PBXGroup;
+			children = (
+				C02C6AAF3AAE880BD3F1B46F /* AppModel.swift */,
+				EC7521953A0F55DE80A130D5 /* Assets.xcassets */,
+				1A9D425E56C957F6593C53C6 /* EditorViews.swift */,
+				9726E55968156E3740252002 /* NoteTextView.swift */,
+				34BA3C920360ADBD7A099841 /* RootView.swift */,
+				B6AB6F5E1F3D2D79B59243C2 /* ScratchApp.swift */,
+				6CCDD04F7D36EF8E7E679799 /* SettingsView.swift */,
+			);
+			path = Scratch;
+			sourceTree = "<group>";
+		};
+		1D69DE6FB7E23F09E6256F9D /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				036A735FB68DBA7CD73FAAFD /* ScratchKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		51D85321366C8C74A6C45930 = {
+			isa = PBXGroup;
+			children = (
+				1D69DE6FB7E23F09E6256F9D /* Packages */,
+				1752863EAAB5FE8E0962AAD9 /* Scratch */,
+				98BD98D69614A99BF3435DAE /* ScratchUITests */,
+				7A9339BF507BB626926A89A7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7A9339BF507BB626926A89A7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				07BF78F7091A0562B08DBFBA /* Scratch.app */,
+				F15948521D54A141831646AC /* ScratchUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		98BD98D69614A99BF3435DAE /* ScratchUITests */ = {
+			isa = PBXGroup;
+			children = (
+				5E71F45CF880D62EE4026935 /* ScratchUITests.swift */,
+			);
+			path = ScratchUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1DBACD42D475DA70E060214C /* Scratch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4D8BC7B673EF88CA7DC4B08 /* Build configuration list for PBXNativeTarget "Scratch" */;
+			buildPhases = (
+				8F006C64CC23E645B90471BE /* Sources */,
+				D763A260B6B6A73CD0004DB1 /* Resources */,
+				040E49ACA5B6EF2B2ADE3A70 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Scratch;
+			packageProductDependencies = (
+				DDDA777563ED3BEFC5D44854 /* ScratchKit */,
+			);
+			productName = Scratch;
+			productReference = 07BF78F7091A0562B08DBFBA /* Scratch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6A326EA0D0D09016EA4FEE7C /* ScratchUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 88AA966F7CC2372E95D8AFBA /* Build configuration list for PBXNativeTarget "ScratchUITests" */;
+			buildPhases = (
+				990975B9D36BE78C677F120F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3A70AF89338C9938CE95A3D8 /* PBXTargetDependency */,
+			);
+			name = ScratchUITests;
+			productName = ScratchUITests;
+			productReference = F15948521D54A141831646AC /* ScratchUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		53CA5C63FF8AD422A313EE8E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1DBACD42D475DA70E060214C = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					6A326EA0D0D09016EA4FEE7C = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = 1DBACD42D475DA70E060214C;
+					};
+				};
+			};
+			buildConfigurationList = 9DAB27E400143200E5C6317B /* Build configuration list for PBXProject "Scratch" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 51D85321366C8C74A6C45930;
+			packageReferences = (
+				02440FBF7B265A1571343E2F /* XCLocalSwiftPackageReference "ScratchKit" */,
+			);
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1DBACD42D475DA70E060214C /* Scratch */,
+				6A326EA0D0D09016EA4FEE7C /* ScratchUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D763A260B6B6A73CD0004DB1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D6A666B0B58BB5DFB0B80C8B /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8F006C64CC23E645B90471BE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D7ED81366E9F1B1F0C92A7DC /* AppModel.swift in Sources */,
+				BAE0F7B0881DC6F07C8E8291 /* EditorViews.swift in Sources */,
+				D3573E32402D3E8E4D44CF85 /* NoteTextView.swift in Sources */,
+				E1286C5B8F6C60EDA6C04726 /* RootView.swift in Sources */,
+				97973410C3759A799B788F4C /* ScratchApp.swift in Sources */,
+				F73E2C2BE98F1C4DB5D1E501 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		990975B9D36BE78C677F120F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				22EC62C4FDE4E672B643EA6D /* ScratchUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3A70AF89338C9938CE95A3D8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1DBACD42D475DA70E060214C /* Scratch */;
+			targetProxy = DD15D86B014FCDA8F6885643 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A575DB6C928C0FFCFB2A7B65 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B5D885E2E86D410B911F7047 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Scratch;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Scratch records only after you tap the mic button, then sends the recording to the AI provider you picked to turn it into text.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.scratchnotes.ios;
+				PRODUCT_NAME = Scratch;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E3F4A801DC583D0FCA63403A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.scratchnotes.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Scratch;
+			};
+			name = Release;
+		};
+		E9C0FE8719BD7F936E60FC70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		EB20BDDAA9CE2D89764CA5C9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.scratchnotes.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Scratch;
+			};
+			name = Debug;
+		};
+		FA42B46ACC9856046AB92E96 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Scratch;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Scratch records only after you tap the mic button, then sends the recording to the AI provider you picked to turn it into text.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.scratchnotes.ios;
+				PRODUCT_NAME = Scratch;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		88AA966F7CC2372E95D8AFBA /* Build configuration list for PBXNativeTarget "ScratchUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EB20BDDAA9CE2D89764CA5C9 /* Debug */,
+				E3F4A801DC583D0FCA63403A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9DAB27E400143200E5C6317B /* Build configuration list for PBXProject "Scratch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E9C0FE8719BD7F936E60FC70 /* Debug */,
+				A575DB6C928C0FFCFB2A7B65 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A4D8BC7B673EF88CA7DC4B08 /* Build configuration list for PBXNativeTarget "Scratch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA42B46ACC9856046AB92E96 /* Debug */,
+				B5D885E2E86D410B911F7047 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		02440FBF7B265A1571343E2F /* XCLocalSwiftPackageReference "ScratchKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ScratchKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DDDA777563ED3BEFC5D44854 /* ScratchKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ScratchKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 53CA5C63FF8AD422A313EE8E /* Project object */;
+}
