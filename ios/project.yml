@@ -24,9 +24,20 @@ targets:
       - path: Scratch
     dependencies:
       - package: ScratchKit
+    info:
+      path: Scratch/Info.plist
+      properties:
+        # Empty unless you set SCRATCH_GOOGLE_IOS_CLIENT_ID below: builds with no client ID have Drive sync off.
+        ScratchGoogleClientID: $(SCRATCH_GOOGLE_IOS_CLIENT_ID)
+        # The daily Drive sync runs when iOS gives Scratch background time.
+        BGTaskSchedulerPermittedIdentifiers: [app.scratchnotes.drive-sync]
+        UIBackgroundModes: [fetch]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.scratchnotes.ios
+        # Optional Google Drive sync: the client ID of your own OAuth client of type iOS, like
+        # 1234-abcd.apps.googleusercontent.com, with this target's bundle ID. Leave it empty to build with Drive sync off.
+        SCRATCH_GOOGLE_IOS_CLIENT_ID: ""
         PRODUCT_NAME: Scratch
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES

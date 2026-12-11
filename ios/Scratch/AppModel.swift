@@ -16,6 +16,9 @@ struct AppSettings: Equatable {
     var voice = "AUTO"
     var trashDays = 30
     var archiveDays = 0
+    /// The Drive folder sync uses, found or made at the top of My Drive.
+    var driveFolder = DriveSync.defaultFolderName
+    var driveDaily = false
 
     func textModel(_ p: AiProvider) -> String { textModels[p] ?? p.defaultTextModel }
     func audioModel(_ p: AiProvider) -> String { audioModels[p] ?? p.defaultAudioModel }
@@ -31,6 +34,8 @@ struct AppSettings: Equatable {
         s.voice = d.string(forKey: "voice") ?? "AUTO"
         if d.object(forKey: "trashDays") != nil { s.trashDays = d.integer(forKey: "trashDays") }
         s.archiveDays = d.integer(forKey: "archiveDays")
+        s.driveFolder = d.string(forKey: "driveFolder") ?? DriveSync.defaultFolderName
+        s.driveDaily = d.bool(forKey: "driveDaily")
         return s
     }
 
@@ -44,6 +49,8 @@ struct AppSettings: Equatable {
         d.set(voice, forKey: "voice")
         d.set(trashDays, forKey: "trashDays")
         d.set(archiveDays, forKey: "archiveDays")
+        d.set(driveFolder, forKey: "driveFolder")
+        d.set(driveDaily, forKey: "driveDaily")
     }
 }
 
@@ -98,6 +105,8 @@ final class AppModel {
 
     /// Sample data (the -sampleData launch argument) is shown but never saved.
     let sample: Bool
+    /// Optional Google Drive sync. Sample data never reaches Drive.
+    let drive: GoogleDrive
     private let store: NotesStore
     private var saveTask: Task<Void, Never>?
     private var recorder: AVAudioRecorder?
@@ -110,6 +119,7 @@ final class AppModel {
 
     init(sample: Bool) {
         self.sample = sample
+        drive = GoogleDrive(sample: sample)
         let store = NotesStore.standard()
         self.store = store
         let loadedSettings = sample ? AppSettings() : AppSettings.load()
@@ -445,6 +455,35 @@ final class AppModel {
         } catch {
             notice = error.localizedDescription
         }
+    }
+
+    // MARK: Google Drive
+
+    func syncToDrive() async {
+        flush()
+        notice = await drive.sync(folder: settings.driveFolder, data: data)
+    }
+
+    func restoreFromDrive() async {
+        notice = await drive.restore(folder: settings.driveFolder) { file in
+            var added = 0
+            try applyThrowing { d in
+                let (out, n) = try Backup.merge(file, into: d)
+                added = n
+                return out
+            }
+            syncReminders()
+            return added
+        }
+    }
+
+    /// The daily sync, when it is on and a day has passed: on opening Scratch, or when iOS wakes it in the background.
+    /// Quiet unless it fails.
+    func dailyDriveSyncIfDue() async {
+        guard !sample, drive.dailySyncDue(enabled: settings.driveDaily) else { return }
+        flush()
+        let line = await drive.sync(folder: settings.driveFolder, data: data)
+        if line.hasPrefix("Drive sync failed") { notice = line }
     }
 
     private func applyThrowing(_ change: (NotesData) throws -> NotesData) throws {
