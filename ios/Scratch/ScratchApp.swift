@@ -1,3 +1,4 @@
+import BackgroundTasks
 import ScratchKit
 import SwiftUI
 import UserNotifications
@@ -23,6 +24,15 @@ struct ScratchApp: App {
             }
         }
         _model = State(initialValue: model)
+        // iOS may wake Scratch about once a day for the daily Drive sync.
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: GoogleDrive.backgroundTaskId, using: .main) { task in
+            let work = Task { @MainActor in
+                await model.dailyDriveSyncIfDue()
+                model.drive.scheduleDaily(enabled: model.settings.driveDaily)
+                task.setTaskCompleted(success: true)
+            }
+            task.expirationHandler = { work.cancel() }
+        }
         AppDelegate.open = { id in
             Task { @MainActor in
                 if model.data.note(id) != nil { model.pane = .note(id) }
@@ -39,6 +49,9 @@ struct ScratchApp: App {
             if p == .background {
                 model.flush()
                 model.syncReminders()
+                model.drive.scheduleDaily(enabled: model.settings.driveDaily)
+            } else if p == .active {
+                Task { await model.dailyDriveSyncIfDue() }
             }
         }
     }

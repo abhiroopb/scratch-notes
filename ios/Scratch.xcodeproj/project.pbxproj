@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		22EC62C4FDE4E672B643EA6D /* ScratchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E71F45CF880D62EE4026935 /* ScratchUITests.swift */; };
+		78660BBF2C8586902809712F /* GoogleDrive.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1633A331EF195494135431B /* GoogleDrive.swift */; };
 		8769E6195D147DC7E9ABAD7F /* ScratchKit in Frameworks */ = {isa = PBXBuildFile; productRef = DDDA777563ED3BEFC5D44854 /* ScratchKit */; };
 		97973410C3759A799B788F4C /* ScratchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6AB6F5E1F3D2D79B59243C2 /* ScratchApp.swift */; };
 		BAE0F7B0881DC6F07C8E8291 /* EditorViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A9D425E56C957F6593C53C6 /* EditorViews.swift */; };
@@ -36,8 +37,10 @@
 		5E71F45CF880D62EE4026935 /* ScratchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScratchUITests.swift; sourceTree = "<group>"; };
 		6CCDD04F7D36EF8E7E679799 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		9726E55968156E3740252002 /* NoteTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteTextView.swift; sourceTree = "<group>"; };
+		9FB3ADB56F125417E974E76A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		B6AB6F5E1F3D2D79B59243C2 /* ScratchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScratchApp.swift; sourceTree = "<group>"; };
 		C02C6AAF3AAE880BD3F1B46F /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		D1633A331EF195494135431B /* GoogleDrive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleDrive.swift; sourceTree = "<group>"; };
 		EC7521953A0F55DE80A130D5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F15948521D54A141831646AC /* ScratchUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ScratchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -60,6 +63,8 @@
 				C02C6AAF3AAE880BD3F1B46F /* AppModel.swift */,
 				EC7521953A0F55DE80A130D5 /* Assets.xcassets */,
 				1A9D425E56C957F6593C53C6 /* EditorViews.swift */,
+				D1633A331EF195494135431B /* GoogleDrive.swift */,
+				9FB3ADB56F125417E974E76A /* Info.plist */,
 				9726E55968156E3740252002 /* NoteTextView.swift */,
 				34BA3C920360ADBD7A099841 /* RootView.swift */,
 				B6AB6F5E1F3D2D79B59243C2 /* ScratchApp.swift */,
@@ -201,6 +206,7 @@
 			files = (
 				D7ED81366E9F1B1F0C92A7DC /* AppModel.swift in Sources */,
 				BAE0F7B0881DC6F07C8E8291 /* EditorViews.swift in Sources */,
+				78660BBF2C8586902809712F /* GoogleDrive.swift in Sources */,
 				D3573E32402D3E8E4D44CF85 /* NoteTextView.swift in Sources */,
 				E1286C5B8F6C60EDA6C04726 /* RootView.swift in Sources */,
 				97973410C3759A799B788F4C /* ScratchApp.swift in Sources */,
@@ -294,6 +300,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Scratch/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Scratch;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Scratch records only after you tap the mic button, then sends the recording to the AI provider you picked to turn it into text.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -306,6 +313,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = app.scratchnotes.ios;
 				PRODUCT_NAME = Scratch;
+				SCRATCH_GOOGLE_IOS_CLIENT_ID = "";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -419,6 +427,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Scratch/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Scratch;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Scratch records only after you tap the mic button, then sends the recording to the AI provider you picked to turn it into text.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -431,6 +440,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = app.scratchnotes.ios;
 				PRODUCT_NAME = Scratch;
+				SCRATCH_GOOGLE_IOS_CLIENT_ID = "";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

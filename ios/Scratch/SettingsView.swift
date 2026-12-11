@@ -1,3 +1,4 @@
+import AuthenticationServices
 import ScratchKit
 import SwiftUI
 import UniformTypeIdentifiers
@@ -10,6 +11,8 @@ struct SettingsView: View {
     @State private var testing = false
     @State private var exporting = false
     @State private var importing = false
+    @State private var signingIn = false
+    @Environment(\.webAuthenticationSession) private var webAuth
 
     var body: some View {
         @Bindable var model = model
@@ -97,8 +100,10 @@ struct SettingsView: View {
                 Text("The same file as Scratch for Android, so notes move between the two. Restoring adds the notes that are not here yet and changes nothing else.")
             }
 
+            driveSection
+
             Section {
-                Text("Scratch keeps your notes on this device. Nothing leaves it unless you set up AI or save a backup.")
+                Text("Scratch keeps your notes on this device. Nothing leaves it unless you set up AI, turn on Google Drive sync, or save a backup.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
         }
@@ -116,6 +121,66 @@ struct SettingsView: View {
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
             if case .success(let url) = result { model.restore(from: url) }
+        }
+    }
+
+    @ViewBuilder private var driveSection: some View {
+        @Bindable var model = model
+        let drive = model.drive
+        Section {
+            TextField("Drive folder name", text: $model.settings.driveFolder)
+                .autocorrectionDisabled()
+                .disabled(!drive.configured)
+            if drive.signedIn {
+                Button(drive.busy ? "Working…" : "Sync now", systemImage: "arrow.triangle.2.circlepath") {
+                    Task { await model.syncToDrive() }
+                }
+                .disabled(drive.busy)
+                Button("Restore from Drive", systemImage: "icloud.and.arrow.down") {
+                    Task { await model.restoreFromDrive() }
+                }
+                .disabled(drive.busy)
+                Toggle("Sync daily", isOn: $model.settings.driveDaily)
+                if let at = drive.lastSyncAt {
+                    Text("Last synced \(at.formatted(.relative(presentation: .named)))")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                Button("Sign out of Google", role: .destructive) {
+                    Task {
+                        await drive.signOut()
+                        model.notice = "Signed out. Files already in Drive stay there."
+                    }
+                }
+                .disabled(drive.busy)
+            } else {
+                Button(signingIn ? "Signing in…" : "Sign in with Google", systemImage: "person.badge.key") { signIn() }
+                    .disabled(!drive.configured || signingIn)
+            }
+        } header: {
+            Text("Google Drive")
+        } footer: {
+            if drive.configured {
+                Text("Sync uploads every note to the Drive folder you name: a backup for restoring on another device, plus Markdown and Google Docs copies you can read anywhere. Scratch sees only the files it made. Sync daily runs when you open Scratch a day after the last sync, or when iOS lets it run in the background.")
+            } else {
+                Text("This build has no Google client ID, so Drive sync is off. To turn it on, build Scratch with your own OAuth client of type iOS, as the README explains.")
+            }
+        }
+    }
+
+    private func signIn() {
+        guard let request = model.drive.beginSignIn() else { return }
+        signingIn = true
+        Task {
+            defer { signingIn = false }
+            do {
+                let redirect = try await webAuth.authenticate(using: request.url, callbackURLScheme: request.scheme)
+                try await model.drive.finishSignIn(request, redirect: redirect)
+                model.notice = "Signed in. Tap Sync now to send your notes to Drive."
+            } catch let error as ASWebAuthenticationSessionError where error.code == .canceledLogin {
+                // Closed the sign-in page: nothing to say.
+            } catch {
+                model.notice = "Google sign-in failed: \(error.localizedDescription)"
+            }
         }
     }
 

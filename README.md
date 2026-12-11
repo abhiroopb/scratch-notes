@@ -95,7 +95,7 @@ Drive sync uses Google Identity Services with the `drive.file` scope, so the app
 
 ## iPhone and iPad
 
-The `ios/` folder holds a SwiftUI version of Scratch for iPhone and iPad. It is source only: there is no App Store or TestFlight build, so build it yourself with Xcode. It has the scratch editor with checklists, tags, search, pinning, archive and trash, dates found in the text, reminders, AI titles and tags, and voice notes. Two things are left out for now: Google Drive sync, and sharing into Scratch from other apps. Backup and restore use the same file as Android, so notes move between the two.
+The `ios/` folder holds a SwiftUI version of Scratch for iPhone and iPad. It is source only: there is no App Store or TestFlight build, so build it yourself with Xcode. It has the scratch editor with checklists, tags, search, pinning, archive and trash, dates found in the text, reminders, AI titles and tags, voice notes, and Google Drive sync in the same folder layout as Android. Sharing into Scratch from other apps is left out for now. Backup and restore use the same file as Android, so notes move between the two.
 
 <p>
   <img src="docs/screenshots/ios/iphone-scratch.png" width="23%" alt="iPhone: the scratch draft with a date found in the text">
@@ -104,18 +104,22 @@ The `ios/` folder holds a SwiftUI version of Scratch for iPhone and iPad. It is 
   <img src="docs/screenshots/ios/iphone-upcoming.png" width="23%" alt="iPhone: upcoming reminders">
 </p>
 <p>
+  <img src="docs/screenshots/ios/iphone-drive.png" width="23%" alt="iPhone: Settings with backup and Google Drive">
+</p>
+<p>
   <img src="docs/screenshots/ios/ipad-note.png" width="60%" alt="iPad: the notes on the left and a checklist on the right">
 </p>
 
 The screenshots come from made-up sample notes.
 
-On iOS, reminders are local notifications (iOS keeps up to 64 at a time, so the soonest win), AI keys sit in the Keychain on this device only, and voice notes record with the microphone only after you tap the mic button. The recording is deleted once it has been turned into text. The same privacy notes above apply to AI and voice.
+On iOS, reminders are local notifications (iOS keeps up to 64 at a time, so the soonest win), AI keys sit in the Keychain on this device only, and voice notes record with the microphone only after you tap the mic button. The recording is deleted once it has been turned into text. Drive sync signs in with the `drive.file` scope, keeps the sign-in in the Keychain on this device only, and runs the daily sync when iOS gives Scratch background time, so it can run later than a day. The same privacy notes above apply to AI, voice and Drive.
 
 ### Build it yourself
 
 1. On a Mac, install Xcode 26 (from the Mac App Store). The app runs on iOS 17 or later.
 2. Open `ios/Scratch.xcodeproj`, pick an iPhone or iPad simulator, and press Run. The simulator needs no Apple account.
 3. To try the screens with sample notes, add `-sampleData` under Product > Scheme > Edit Scheme > Run > Arguments. Sample notes are never saved.
+4. For Google Drive sync, create an OAuth client of type iOS in a Google Cloud project with the Drive API turned on, using the Scratch target's bundle identifier, then set `SCRATCH_GOOGLE_IOS_CLIENT_ID` to its client ID (it ends in `.apps.googleusercontent.com`) in the Scratch target's Build Settings, or in `ios/project.yml` and run `xcodegen generate`. Builds without one show the Drive section turned off. No client secret or client file is needed.
 
 To run it on your own iPhone or iPad, sign in with any Apple ID under Xcode > Settings > Accounts, then pick your team under the Scratch target's Signing & Capabilities and change the bundle identifier to one of your own. With a free Apple ID the app stops opening after 7 days until you build it again.
 

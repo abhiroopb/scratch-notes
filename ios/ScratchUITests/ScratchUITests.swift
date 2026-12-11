@@ -39,6 +39,27 @@ final class ScratchUITests: XCTestCase {
         XCTAssertTrue(Self.find(app, "Bike tune-up").waitForExistence(timeout: 20))
         XCTAssertTrue(Self.find(app, "Book club").exists)
     }
+
+    /// CI builds carry no Google client ID, so Settings shows Drive sync with sign-in off and says why.
+    func testDriveSyncIsOffWithoutAClientId() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-sampleData", "-screen", "settings"]
+        app.launch()
+        XCTAssertTrue(Self.find(app, "Provider").waitForExistence(timeout: 20))
+        let signIn = Self.scrollTo(app, "Sign in with Google")
+        XCTAssertTrue(signIn.exists)
+        XCTAssertFalse(signIn.isEnabled)
+        XCTAssertTrue(Self.find(app, "This build has no Google client ID").exists)
+    }
+
+    /// Swipes up through a form until an element starting with the text is on screen.
+    static func scrollTo(_ app: XCUIApplication, _ text: String) -> XCUIElement {
+        let target = find(app, text)
+        for _ in 0..<8 where !(target.exists && target.isHittable) {
+            app.swipeUp()
+        }
+        return target
+    }
 }
 
 /// Saves README screenshots from the sample notes. It runs only when CI sets TEST_RUNNER_SHOTS_DIR and
@@ -52,12 +73,14 @@ final class ScreenshotTests: XCTestCase {
         }
         let screens: [(name: String, wait: String)] = prefix == "ipad"
             ? [("note", "Weekend groceries"), ("upcoming", "Bike tune-up")]
-            : [("notes", "Weekend groceries"), ("scratch", "Save"), ("note", "Weekend groceries"), ("upcoming", "Bike tune-up")]
+            : [("notes", "Weekend groceries"), ("scratch", "Save"), ("note", "Weekend groceries"), ("upcoming", "Bike tune-up"),
+               ("drive", "Provider")]
         for screen in screens {
             let app = XCUIApplication()
-            app.launchArguments = ["-sampleData", "-screen", screen.name]
+            app.launchArguments = ["-sampleData", "-screen", screen.name == "drive" ? "settings" : screen.name]
             app.launch()
             _ = ScratchUITests.find(app, screen.wait).waitForExistence(timeout: 20)
+            if screen.name == "drive" { _ = ScratchUITests.scrollTo(app, "Sign in with Google") }
             Thread.sleep(forTimeInterval: 1.5)
             let png = XCUIScreen.main.screenshot().pngRepresentation
             try png.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(prefix)-\(screen.name).png"))
